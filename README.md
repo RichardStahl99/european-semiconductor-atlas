@@ -6,8 +6,8 @@ Switzerland and Norway. Every record carries source URLs and a verification date
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23864138.svg)](https://doi.org/10.5281/zenodo.23864138)
 
-**Release 2026.10.1** · data verified up to 2026-10-26 · licence
-[CC BY 4.0](LICENSE)
+**Latest tagged release: 2026.10.1** · October snapshot verified up to 2026-10-26 · licence
+[CC BY 4.0](LICENSE). The working dataset includes the dated corrections below.
 
 > **Added after release 2026.10.1:** the financials layer (`data/european-financials.json` and `.csv`, 2026-12-25) is on `main` and not yet part of a tagged release or of the Zenodo record.
 
@@ -18,8 +18,8 @@ Interactive map, searchable list and write-ups:
 
 | File | Records | What it is |
 |---|---|---|
-| `data/european-fabs.geojson` | 127 fab records at 101 operator campuses | Chip fabs, research and pilot lines, and wafer plants, with status, process, ownership, funding and capacity |
-| `data/european-fabs.csv` | 127 | The fab layer as a flat table |
+| `data/european-fabs.geojson` | 128 fab records at 101 operator campuses | Chip fabs, research and pilot lines, and wafer plants, with status, process, ownership, funding and capacity |
+| `data/european-fabs.csv` | 128 | The fab layer as a flat table |
 | `data/european-backend.geojson` | 44 sites | Assembly, test and packaging: captive plants, merchant services and research lines |
 | `data/european-equipment.geojson` | 89 sites | Equipment makers and suppliers of parts for semiconductor production |
 | `data/eu-grants.json` | 54 operators | EU research-grant contributions per operator from CORDIS (Horizon 2020 and Horizon Europe) |
@@ -27,8 +27,8 @@ Interactive map, searchable list and write-ups:
 | `data/european-financials.json` | 56 companies with figures, 6 without | Company financials read from annual reports and filed accounts: revenue, results, R&D, capex, employees, revenue by segment and region, customer concentration and government grants. Every value carries the page and the quote it was read from |
 | `data/european-financials.csv` | 56 + 6 | The headline figures of the financials layer as a flat table, one row per company |
 
-Fab records by category: `volume_specialty` 34, `rd_pilot` 31, `substrate_epi` 22, `compound_semi` 21, `foundry` 14, `volume_logic` 5.
-Fab records by status: `operational` 74, `expanding` 24, `rd_pilot` 13, `announced` 6, `under_construction` 5, `cancelled` 4, `closed` 1.
+Fab records by category: `volume_specialty` 34, `rd_pilot` 32, `substrate_epi` 22, `compound_semi` 21, `foundry` 14, `volume_logic` 5.
+Fab records by status: `operational` 74, `expanding` 23, `rd_pilot` 14, `announced` 5, `under_construction` 6, `cancelled` 5, `closed` 1.
 Countries with at least one fab record: 16.
 
 ## Fields
@@ -132,6 +132,8 @@ full units of the reporting currency. `comparable` is false for the
   approved aid ceiling or grant amount from the cited decision.
   `subsidy.amount_scope` says whether it applies to the site, the company or a
   shared programme. Only site-scoped grants should be summed per site.
+  Historical clearance for the cancelled Rožnov project is retained in its
+  notes, not in the structured site-aid amount.
 - **EU research grants are per operator, never per site.** `eu-grants.json`
   sums CORDIS EU contributions across an operator's legal entities (2014–2026).
   Do not assign them to fabs or countries.
@@ -186,6 +188,18 @@ remain the property of their publishers and are not covered by the CC BY
 licence.
 
 ## Corrections
+
+**6 December 2026**
+
+- **Rožnov pod Radhoštěm, Czechia:** onsemi and the Czech ministry cancelled
+  the planned integrated SiC device fab on 6 November; existing manufacturing
+  continues. The Commission cleared a historical Czech aid ceiling of
+  CZK 11,938,230,000 (about EUR 450 million), not EUR 11 billion and not a
+  confirmed award or payment. [Joint statement](https://www.onsemi.com/company/newsroom/news-and-insights/onsemi-and-czech-ministry-of-industry-and-trade-agree-to-conclude-sic-expansion-project-reaffirm-partnership) · [Official Journal, SA.117291](https://eur-lex.europa.eu/eli/C/2026/1000/oj/eng) · [Commission announcement](https://ec.europa.eu/commission/presscorner/detail/en/ip_25_2757)
+- **Espoo, Finland:** Micronova is an operating pilot facility with 200 mm
+  capability. The separate Kvanttinova Hub is under construction, with building
+  completion due in 2029. Its planned 200/300 mm piloting is not installed
+  capacity. [VTT on Micronova](https://www.vttresearch.com/en/news-and-ideas/one-step-towards-european-excellence-microelectronics-vtt-completes-200-mm-silicon-0) · [VTT on Kvanttinova](https://www.vttresearch.com/en/news-and-ideas/new-chip-and-quantum-technology-hub-sharpen-finlands-global-edge-and-boost-growth) · [Espoo building permit](https://espoo.oncloudos.com/cgi/DREQUEST.PHP?id=20261687-15&page=meetingitem)
 
 If you find an error, or you operate one of these sites and have better numbers,
 open an issue or write to kontakt@richard-stahl.at. Corrections are applied
